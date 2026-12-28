@@ -1,0 +1,1 @@
+import{e}from"./chunk-PXVJPBLI.js";import"./chunk-BSR4SYZY.js";import{j as r}from"./chunk-2XWBSXNN.js";import{_ as o}from"./chunk-AJ6KPOHE.js";var a=[1800,1200],d={az:38,el:24,d:26,at:[.3,1,.2],fov:20},m=9,n={sun:[-.3,.62,.75],size:2.6};async function f(){o(5),r({hx:6,hz:6,base:"dry",grass:0}),e(0,0,0,0)}export{f as build,m as shadow,a as size,n as sky,d as view};

@@ -1,0 +1,10 @@
+/* 한 번 본 화면은 인터넷이 없어도 열린다. 글과 코드는 새것을 먼저 받고, 그림은 간직한 것을 먼저 쓴다 */
+const NAME = 'waratlas-08924cd905', CORE = ["./","app.css","app.js","data/history.json","data/map.json","font/gowun.woff2","font/noto.woff2","icon-192.png","icon/arrows-out-cardinal.svg","icon/boat.svg","icon/castle-turret.svg","icon/check.svg","icon/clock-counter-clockwise.svg","icon/crown-simple.svg","icon/drag.svg","icon/fire.svg","icon/flag-banner.svg","icon/footprints.svg","icon/grains.svg","icon/hammer.svg","icon/horse.svg","icon/house.svg","icon/info.svg","icon/mountains.svg","icon/path.svg","icon/pause.svg","icon/person-simple-run.svg","icon/play.svg","icon/scales.svg","icon/shield.svg","icon/sword.svg","icon/tent.svg","icon/tree-evergreen.svg","icon/turn.svg","icon/wall.svg","icon/waves.svg","icon/wind.svg","icon/x.svg","img/castle.png","img/home-first.webp","img/home-goryeo.webp","img/home-joseon.webp","img/home-modern.webp","img/home-north.webp","img/home-three.webp","img/home-war.webp","img/map-mask.png","img/map.webp","manifest.webmanifest","web.css","web.js"], scope = new URL('./', self.location).href;
+self.addEventListener('install', e => e.waitUntil(caches.open(NAME).then(c => c.addAll(CORE.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())));
+self.addEventListener('activate', e => e.waitUntil(caches.keys().then(l => Promise.all(l.filter(n => n.startsWith('waratlas-') && n !== NAME).map(n => caches.delete(n)))).then(() => self.clients.claim())));
+self.addEventListener('fetch', e => {
+  const r = e.request; if (r.method !== 'GET' || !r.url.startsWith(scope)) return;
+  const u = new URL(r.url); u.search = u.hash = ''; const key = u.href.replace(/\/index\.html$/, '/'), still = /\.(webp|png|jpg|woff2|svg)$/.test(u.pathname);
+  const net = async () => { const a = await fetch(r); if (a.ok) { const c = a.clone(); e.waitUntil(caches.open(NAME).then(s => s.put(key, c)).catch(() => {})); } return a; }, kept = () => caches.open(NAME).then(c => c.match(key));
+  e.respondWith(still ? kept().then(a => a ?? net()) : net().catch(async err => await kept() ?? Promise.reject(err)));
+});
